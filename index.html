@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4fbfb"><meta name="description" content="和海绵宝宝一起分蟹黄堡，用动画看懂乘法、两种除法和应用题列式。">
+<title>比奇堡数学俱乐部 · 海底数学大冒险</title>
+<link rel="icon" href="assets/sponge.svg"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10v11h5v-6h4v6h5V10"/></symbol>
+<symbol id="flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c5-5 9 4 15-1v11c-6 5-10-4-15 1"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6c-3-3-7-3-10-2v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-3-1-7-1-10 2Zm0 0v15"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2.5 3.2 6 6.6 1-4.9 4.8 1.1 6.9-6-3.3-6 3.3 1.1-6.9-4.9-4.8 6.6-1z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8z" fill="currentColor" stroke-linejoin="round"/></symbol>
+<symbol id="tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="m7 2 5 5 5-5m-9 9h.1m7.8 0h.1m-6 3q2 2 4 0"/></symbol>
+<symbol id="trophy" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0Zm0 2H3v3q0 4 5 4m9-7h4v3q0 4-5 4m-4 2v5m-5 2h10m-8-2h6"/></symbol>
+<symbol id="shell" viewBox="0 0 24 24"><path d="M8 19c-3-1-7-4-6-8q0-3 3-3 0-4 4-4 3-3 6 0 4 0 4 4 3 0 3 3 0 5-7 8l1 2H8zM6 9l4 7m2-11v11m6-7-4 7"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 0 7M20 3v6h-6"/></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><path d="M8 16c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8Zm1 3h6m-5 3h4"/></symbol>
+<symbol id="burger" viewBox="0 0 80 60"><path fill="#df933e" stroke="#443432" stroke-width="2.4" d="M7 41q30-6 66 0 3 13-10 14-24 4-49-1-8-1-7-13Z"/><path fill="#633825" stroke="#443432" stroke-width="2" d="M8 36q27-5 63 0 6 1 3 7-4 6-15 3-8 5-20 1-12 3-21-1-14 1-10-10Z"/><path fill="#ffce42" stroke="#443432" stroke-width="1.6" d="m10 34 56-2-15 13-12-6-15 3Z"/><path fill="#e65b41" stroke="#443432" stroke-width="1.8" d="M8 31q25-5 61-1 8 1 4 7-14 5-31 0-16 5-32 1-5-1-2-7Z"/><path fill="#6dbb5e" stroke="#443432" stroke-width="2" d="M7 26q26-6 65 0 8 2 2 7-5 5-11 0-4-2-7 2-5 4-12-1-3-1-7 2-6 3-11-2-4-3-10 1-5 3-7-1-10-3-2-8Z"/><path fill="#f4ba63" stroke="#443432" stroke-width="2.4" d="M6 26C9-4 65-8 74 26q0 6-34 6Q4 32 6 26Z"/><g stroke="#fff0ba" stroke-width="2.9" stroke-linecap="round"><path d="m18 18 3-2m9-6 3 1m10 5 3-2m9-3 3 2m3 7 3 1m-36 2 3 1"/></g></symbol>
+</defs></svg>
+<header><div class="header-in"><a class="brand" href="#top"><img src="assets/sponge.svg" alt=""><span>比奇堡数学俱乐部</span></a><nav aria-label="主导航"><button class="nav-item active" id="homeNav"><svg><use href="#home"/></svg>学习大厅</button><button class="nav-item" id="practiceNav"><svg><use href="#flag"/></svg>趣味挑战</button><button class="nav-item" id="bookNav"><svg><use href="#book"/></svg>学习手册</button></nav><div class="score" title="完成挑战可获得海星"><svg><use href="#star"/></svg><span id="score">0</span><span class="score-unit">海星</span></div></div></header>
+<main id="top">
+<section class="hero"><div class="reef" aria-hidden="true"></div><div class="hero-art"><img src="assets/friends.webp" alt="海底水母田里的海绵宝宝和派大星"></div><div class="hero-copy"><div class="level"><i></i> 二年级 · 乘除法探险</div><h1>海底数学<span>大冒险<svg class="rays" viewBox="0 0 30 30"><path d="m4 11 2-8m5 13 8-8m-4 15 10-2"/></svg></span></h1><p>和海绵宝宝一起做蟹黄堡、分美食，<br>在比奇堡的故事里，学会乘除法！</p><button id="enterLesson" class="btn yellow"><svg><use href="#play"/></svg>进入互动课堂</button></div><span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span></section>
+<div class="dashboard">
+<section id="classroom" class="panel classroom"><div class="section-head"><span class="tile-icon mint"><svg><use href="#tv"/></svg></span><h2>蟹堡王互动课堂</h2><span class="live-tag"><i></i> 动画演示</span></div>
+<div class="lesson-options"><div class="tabs" role="tablist" aria-label="选择课程"><button role="tab" data-mode="mul"><b>×</b> 认识乘法</button><button role="tab" data-mode="share"><b>÷</b> 平均分</button><button role="tab" data-mode="group"><b>÷</b> 按份分</button></div>
+<label class="lesson-level">难度 <select id="lessonLevel"><option value="advanced">两步推理</option><option value="warmup">基础热身</option></select></label></div>
+<div id="lesson"></div></section>
+<aside><section class="panel daily"><div class="section-head"><span class="tile-icon peach"><svg><use href="#trophy"/></svg></span><h2>今日挑战</h2><span class="dots" aria-hidden="true">✦</span></div><div class="daily-scene"><div><span class="difficulty">应用题 · 进阶</span><h3>派大星的<br>野餐计划</h3></div><img src="assets/picnic.webp" alt="装着午餐的海底野餐篮"></div><p>派大星带了 <strong>5</strong> 盒蟹黄堡，每盒 <strong>6</strong> 个。现在改用野餐篮，每篮装 <strong>5</strong> 个，全部装完需要几个篮子？</p><button id="dailyStart" class="btn coral"><svg><use href="#flag"/></svg>开始挑战</button><button id="mixedEntry" class="mixed-entry">进阶挑战 · 独立列式</button></section>
+<section class="panel guide"><span class="tile-icon lavender"><svg><use href="#book"/></svg></span><div><h3>我的学习手册</h3><p>看看三种算式之间的关系</p></div><button id="guideOpen" aria-label="打开学习手册">›</button></section></aside></div>
+</main><dialog id="modal"><div id="modalContent"></div></dialog><script src="lesson-cases.js"></script><script src="app.js"></script><script src="mixed-challenge.js"></script></body></html>
