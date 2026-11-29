@@ -95,7 +95,9 @@ function showNotebook() {
     waiting.length + ' 道等待中</span><span>' + entries.filter(n=>n.mastered).length + ' 道已掌握</span></div>' +
     '<div id="notebookEntries"></div><div class="form-actions">' +
     (due.length ? '<button class="btn yellow small" id="startReview">打乱顺序，独立重做</button>' : '') +
+    '<button class="chip" id="exportNotebook" ' + (entries.length ? '' : 'disabled') + '>导出 Word</button>' +
     '<button class="chip" id="notebookPractice">去做进阶挑战</button></div>' +
+    '<p id="wordStatus" class="modal-note" role="status"></p>' +
     '<p class="modal-note">' + (notebookWritable ? '记录保存在当前设备的这个浏览器里。' :
     '浏览器未允许保存，当前记录只能在本次打开期间使用。') + '</p>');
   const container = $('#notebookEntries');
@@ -123,6 +125,21 @@ function showNotebook() {
     if (!ready.length) {showNotebook();return}
     stopNotebookWakeup();
     beginMixedRound(ready.map(n=>n.question), new Map(ready.map(n=>[n.question.text,n.dueAt])));
+  };
+  const exportButton = $('#exportNotebook');
+  const exportStatus = $('#wordStatus');
+  exportButton.onclick = async () => {
+    if (exportButton.disabled) return;
+    exportButton.disabled = true;
+    exportStatus.textContent = '正在整理 ' + entries.length + ' 道原题…';
+    try {
+      await downloadNotebookWord(entries);
+      exportStatus.textContent = '已生成 ' + entries.length + ' 道题的 Word 练习纸，可在下载列表中打开打印。';
+    } catch {
+      exportStatus.textContent = '导出未完成，请检查网络后重试。';
+    } finally {
+      exportButton.disabled = false;
+    }
   };
   $('#notebookPractice').onclick = startMixedQuiz;
   if (waiting.length) notebookWakeup = setTimeout(() => {
