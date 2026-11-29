@@ -27,6 +27,11 @@ function mixedRound() {
     {title:'海边的野餐布', text:'朋友们带来了 '+baskets+' 篮草莓，每篮 '+perBasket+' 颗。'+friends+' 位朋友吃光所有草莓，每人吃的一样多。每人吃了几颗？', unit:'颗',
      scenes:[scene('collect',baskets,perBasket,'🍓','颗','篮','先数清所有篮子里一共有多少颗草莓。'),scene('share',friends,total/friends,'🍓','颗','人','给每人一轮一颗，直到把刚才的总数分完。')]}
   ];
+  return shuffleQuestions(questions);
+}
+
+function shuffleQuestions(items) {
+  const questions = items.slice();
   for (let i = questions.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [questions[i], questions[j]] = [questions[j], questions[i]];
@@ -66,13 +71,34 @@ function matchesLine(input, expected) {
     ((input[0] === a && input[2] === b) || (op === '×' && input[0] === b && input[2] === a));
 }
 
+// A wrong intermediate result can be carried into an otherwise valid next step.
+function matchesSetup(lines, plan) {
+  if (lines.length !== plan.length) return false;
+  return plan.every(([a, op, b, result], i) => {
+    const candidates = [[a, op, b, result]];
+    if (i > 0) {
+      const expectedPrior = plan[i-1][3], actualPrior = lines[i-1][3];
+      if (a === expectedPrior) candidates.push([actualPrior, op, b, result]);
+      if (b === expectedPrior) candidates.push([a, op, actualPrior, result]);
+    }
+    const [left, operator, right] = lines[i];
+    return candidates.some(c => matchesLine([left, operator, right, result], c));
+  });
+}
+
+let reviewSchedule = null;
 let mixedQuestions = [], mixedIndex = 0, mixedReviewed = false, mixedTimer = null;
 function stopMixedAnimation(){clearInterval(mixedTimer);mixedTimer=null}
 modal.addEventListener('close',stopMixedAnimation);
 
 function startMixedQuiz() {
+  beginMixedRound(mixedRound(), null);
+}
+function beginMixedRound(questions, schedule) {
   stopMixedAnimation();
-  mixedQuestions=mixedRound(); mixedIndex=0; earned=0; records=[];
+  stopNotebookWakeup();
+  reviewSchedule = schedule;
+  mixedQuestions=questions; mixedIndex=0; earned=0; records=[];
   showMixedQuestion();
 }
 function mixedInputRow(number) {
@@ -86,7 +112,7 @@ function showMixedQuestion() {
   stopMixedAnimation();mixedReviewed=false;
   const q=mixedQuestions[mixedIndex];
   const units=['个','张','颗','枚','盒','条','串','盘','队','位','只'];
-  openPanel(sectionTitle('进阶挑战 · 独立列式','flag','lavender')+
+  openPanel(sectionTitle(reviewSchedule ? '错题重做 · 独立列式' : '进阶挑战 · 独立列式','flag','lavender')+
     '<div class="progress-row">'+mixedQuestions.map((_,i)=>'<span class="'+(i<mixedIndex?'done':i===mixedIndex?'now':'')+'"></span>').join('')+'</div>'+
     '<p class="meta">第 '+(mixedIndex+1)+' / '+mixedQuestions.length+' 题</p><h3 class="task-title">'+q.title+'</h3><p class="problem">'+q.text+'</p>'+
     '<form id="mixedForm"><h3 class="form-label">我的算式</h3><div id="mixedRows">'+mixedInputRow(1)+'</div>'+
@@ -107,16 +133,25 @@ function showMixedQuestion() {
       const num=name=>Number(row.querySelector('[name="'+name+'"]').value.normalize('NFKC'));
       return [num('left'),row.querySelector('select').value,num('right'),num('answer')];
     });
-    const planOK=solutions(q).some(plan=>plan.length===lines.length && plan.every((p,i)=>matchesLine(lines[i],p)));
+    const plans = solutions(q);
+    const setupOK = plans.some(plan => matchesSetup(lines, plan));
+    const firstAttempt = !mixedReviewed;
+    const planOK=plans.some(plan=>plan.length===lines.length && plan.every((p,i)=>matchesLine(lines[i],p)));
     const correct=planOK && $('#mixedUnit').value===q.unit;
     stopMixedAnimation();
     if(!correct){
+      if (firstAttempt && reviewSchedule) settleReview(q, reviewSchedule.get(q.text), false);
+      if (firstAttempt && !reviewSchedule && !setupOK) rememberMistake(q, lines, $('#mixedUnit').value);
       mixedReviewed=true;
       $('#mixedFeedback').className='feedback bad';
       $('#mixedFeedback').textContent=planOK?'算式对了。看完动画，想一想最后数的是什么。':'跟着海绵宝宝看看题里的数量怎样变化，再试一次。';
+      if (firstAttempt && !reviewSchedule && !setupOK) {
+        $('#mixedFeedback').textContent += notebookWritable ? ' 这道题已记入错题本。' : ' 已暂存在本次错题本，浏览器未允许长期保存。';
+      }
       playMixedFilm(q);
       return;
     }
+    if (firstAttempt && reviewSchedule) settleReview(q, reviewSchedule.get(q.text), true);
     $('#mixedFilm').hidden=true;
     const key=q.title+q.text;
     if(!saved.won.includes(key)){saved.won.push(key);saved.stars++;earned++;save()}
@@ -165,18 +200,20 @@ function playMixedFilm(q) {
 }
 
 function finishMixed() {
-  openPanel(sectionTitle('独立列式挑战完成','trophy','peach')+
+  openPanel(sectionTitle(reviewSchedule ? '本次错题复习完成' : '独立列式挑战完成','trophy','peach')+
     '<div class="summary"><h3>完成了 '+records.length+' 道混合应用题</h3><p>独立答对 '+records.filter(r=>!r.review).length+' 道，本轮新增 '+earned+' 颗海星。</p></div>'+
     '<ol class="review-list">'+records.map(r=>'<li><b>'+r.title+'</b> · '+(r.review?'看动画后答对':'独立答对')+'<br>'+r.eq+'</li>').join('')+
-    '</ol><div class="form-actions"><button class="btn yellow small" id="mixedAgain">再来一组</button><button class="chip" id="mixedHome">回到课堂</button></div>');
+    '</ol>' + (reviewSchedule ? '<p class="modal-note">独立答对的题已标为掌握，需要讲解的题将在 48 小时后再练。</p>' : '') +
+    '<div class="form-actions"><button class="btn yellow small" id="mixedBook">我的错题本</button><button class="chip" id="mixedAgain">再来一组进阶题</button><button class="chip" id="mixedHome">回到课堂</button></div>');
+  $('#mixedBook').onclick=showNotebook;
   $('#mixedAgain').onclick=startMixedQuiz;$('#mixedHome').onclick=goLesson;
 }
 
 function chooseChallenge(){
   openPanel(sectionTitle('比奇堡趣味挑战','flag','peach')+
     '<div class="book-card"><h3>应用题练习</h3><p>跟着小问题练习列式，共 5 题。</p><button class="btn yellow small" id="guidedStart">开始练习</button></div>'+
-    '<div class="book-card"><h3>进阶挑战 · 独立列式</h3><p>6 道混合应用题，自选算式和步数。遇到困难时，海绵宝宝会带你回看故事。</p><button class="btn coral small" id="advancedStart">进入进阶挑战</button></div>');
-  navActive('practiceNav');$('#guidedStart').onclick=()=>startQuiz(false);$('#advancedStart').onclick=startMixedQuiz;
+    '<div class="book-card"><h3>进阶挑战 · 独立列式</h3><p>6 道混合应用题，自选算式和步数。遇到困难时，海绵宝宝会带你回看故事。</p><button class="btn coral small" id="advancedStart">进入进阶挑战</button> <button class="chip" id="practiceBook">我的错题本</button></div>');
+  navActive('practiceNav');$('#guidedStart').onclick=()=>startQuiz(false);$('#advancedStart').onclick=startMixedQuiz;$('#practiceBook').onclick=showNotebook;
 }
 $('#practiceNav').onclick=chooseChallenge;
 $('#mixedEntry').onclick=startMixedQuiz;
