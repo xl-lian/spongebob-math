@@ -1,0 +1,124 @@
+.header-tools, .theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.header-tools { flex: none; }
+.theme-toggle {
+  min-height: 36px;
+  padding: 4px 10px;
+  color: #294252;
+  background: #f3efdf;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 750;
+}
+.theme-toggle svg { width: 18px; height: 18px; }
+.theme-toggle:hover { background: #e2ece9; }
+@media (min-width:731px) and (max-width:1030px) {
+  .header-in { gap: 9px; }
+  .header-in nav { gap: 2px; }
+  .header-in .nav-item { padding-inline: 6px; }
+  .header-tools { gap: 5px; }
+}
+@media (max-width:420px) {
+  .header-in .brand { font-size: 18px; gap: 4px; }
+  .header-tools { gap: 5px; }
+  .theme-toggle { padding-inline: 7px; gap: 4px; }
+  .score { padding-inline: 7px; }
+}
+
+:root[data-theme=ocean] {
+  color-scheme: dark;
+  --ink: #f1f4eb;
+  --line: #527786;
+  --muted: #c5d4d5;
+  --panel: #132d40;
+  --inset: #0e2335;
+  --raised: #244457;
+  --seafoam: #9fe1cf;
+  --shadow: 4px 5px 0 #071724;
+  --on-accent: #192f39;
+  background: #091c30;
+}
+
+/* Bikini Bottom panorama from SpongeBob SquarePants.
+   Source: https://dotandline.net/wp-content/uploads/2019/10/spongebob-marine.png */
+:root[data-theme=ocean] body {
+  min-height: 100vh;
+  background: #091c30;
+  isolation: isolate;
+}
+:root[data-theme=ocean] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #051c39db, #0a1935d9 70%, #071525e0),
+              url("assets/reef.webp") center 65% / cover no-repeat;
+}
+:root[data-theme=ocean] header { background: #0c263bf5; }
+:root[data-theme=ocean] .hero { background: #173d5c; }
+:root[data-theme=ocean] .reef {
+  background: linear-gradient(90deg, #091e33 2%, #0c243bea 32%, #0a234759 59%, #07204030),
+              linear-gradient(#20467542, #11284e59),
+              url("assets/bikini-bottom.webp") right 45% / cover no-repeat;
+}
+:root[data-theme=ocean] .reef::after, :root[data-theme=ocean] .hero-art { display: none; }
+:root[data-theme=ocean] .hero h1 { color: #fff5dc; }
+:root[data-theme=ocean] .hero h1 span::after { background: #397c87; }
+:root[data-theme=ocean] .hero p { color: #e3eeeb; }
+:root[data-theme=ocean] .hero-copy { text-shadow: 0 1px 3px #081b2e; }
+:root[data-theme=ocean] .level { background: #133b49; text-shadow: none; }
+:root[data-theme=ocean] :is(.score,.theme-toggle,.nav-item.active,.nav-item:hover) {
+  color: var(--ink);
+  background: #224252;
+  box-shadow: none;
+}
+:root[data-theme=ocean] .theme-toggle { color: #ffdf82; border-color: #d9b66d; }
+:root[data-theme=ocean] :is(.panel,dialog) { background: var(--panel); }
+:root[data-theme=ocean] dialog::backdrop { background: #030f1bc9; }
+:root[data-theme=ocean] .stage { background: #103749; }
+:root[data-theme=ocean] .speech, :root[data-theme=ocean] .speech::before { background: var(--inset); }
+:root[data-theme=ocean] :is(.equation,.film-tray,.lesson-level select,.tabs button,.guide button,.chip,.close,.mixed-entry) {
+  color: var(--ink);
+  background: var(--raised);
+}
+:root[data-theme=ocean] :is(.tabs button[aria-selected=true], .btn.yellow, .btn.coral,.tile-icon,.case-prompt b,.work-trail b) {
+  color: var(--on-accent);
+}
+:root[data-theme=ocean] .tabs button[aria-selected=true] { background: var(--yellow); }
+:root[data-theme=ocean] :is(.daily-scene,.hint,.notebook-counts) { background: #413e39; border-color: #7e7561; }
+:root[data-theme=ocean] .daily-scene img { mix-blend-mode: normal; }
+:root[data-theme=ocean] .difficulty { background: #51442f; color: #ffdf9b; }
+:root[data-theme=ocean] :is(strong,.speech b) { color: #ffc591; }
+:root[data-theme=ocean] :is(.lesson-explain b,.film-stock,.book-card b,.tray-label) { color: var(--seafoam); }
+:root[data-theme=ocean] :is(.stock-label,.live-tag,.work-trail,.feedback,.summary) {
+  color: #d2eee3;
+  background: #1c4145;
+}
+:root[data-theme=ocean] .feedback.bad { background: #513c39; color: #ffe4cc; }
+:root[data-theme=ocean] .book-card { background: #21414a; }
+:root[data-theme=ocean] .book-card:nth-child(3) { background: #3e3c40; }
+:root[data-theme=ocean] .book-card:nth-child(4) { background: #34384d; }
+:root[data-theme=ocean] :is(#mixedForm,.math-row) :is(input,select),
+:root[data-theme=ocean] .unit-select {
+  background: var(--inset);
+  color: var(--ink);
+  border-color: #7396a1;
+}
+:root[data-theme=ocean] input::placeholder { color: #afbec1; }
+:root[data-theme=ocean] .notebook-link small { color: var(--muted); }
+:root[data-theme=ocean] #mixedFilm { background: #143842; }
+:root[data-theme=ocean] .progress-row span { background: #405967; }
+:root[data-theme=ocean] .progress-row .done { background: #52b9a7; }
+:root[data-theme=ocean] .progress-row .now { background: #ffca4b; }
+:root[data-theme=ocean] :focus-visible { outline-color: #ffde83; }
+@media (max-width:460px) {
+  :root[data-theme=ocean] .reef {
+    background: linear-gradient(150deg,#0c243bf2 12%,#0b2135c9 40%,#08204447 68%),
+                url("assets/bikini-bottom.webp") 63% bottom / cover no-repeat;
+  }
+}
